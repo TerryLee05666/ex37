@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle Properties Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background-color: #f4f4f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            max-width: 500px;
+        }
+        .result {
+            font-weight: bold;
+            color: #333;
+            background-color: #e2e2e2;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Circle Properties Demonstration</h2>
+        <p>Testing with Radius = <span id="radius-value"></span></p>
+        
+        <div id="output" class="result"></div>
+    </div>
+
+    <script>
+        // 1. Create a function called calcCircumfrence
+        // 注意：依照題目圖片的拼法，函數名稱為 calcCircumfrence
+        function calcCircumfrence(radius) {
+            // 圓周長公式： 2 * π * r
+            var circumference = 2 * Math.PI * radius;
+            var outputString = "The circumference is " + circumference.toFixed(2);
+            
+            // 印出結果 (同時回傳以便顯示在網頁上)
+            console.log(outputString);
+            return outputString;
+        }
+
+        // 2. Create a function called calcArea
+        function calcArea(radius) {
+            // 圓面積公式： π * r^2
+            var area = Math.PI * radius * radius;
+            var outputString = "The area is " + area.toFixed(2);
+            
+            // 印出結果 (同時回傳以便顯示在網頁上)
+            console.log(outputString);
+            return outputString;
+        }
+
+        // 測試這些函數 (示範)
+        var testRadius = 5; // 你可以更改這個半徑數值來測試
+        
+        // 將半徑數值顯示在網頁上
+        document.getElementById("radius-value").textContent = testRadius;
+
+        // 呼叫函數並取得結果字串
+        var result1 = calcCircumfrence(testRadius);
+        var result2 = calcArea(testRadius);
+
+        // 將結果輸出到網頁畫面上
+        var outputDiv = document.getElementById("output");
+        outputDiv.innerHTML = "<p>" + result1 + "</p><p>" + result2 + "</p>";
+        
+    </script>
+
+</body>
+</html>
